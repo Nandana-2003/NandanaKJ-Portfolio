@@ -1,7 +1,7 @@
 // ─── Single source of truth. Edit your content here. ───
 export const CONFIG = {
   name: 'Nandana K J',
-  email: 'nandanajayan2003@gmail.com',
+  email: 'nandanakj114@gmail.com',
   github: 'https://github.com/Nandana-2003',
   linkedin: 'https://linkedin.com/in/nandana-k-j',
   location: 'Thrissur, Kerala, India',
