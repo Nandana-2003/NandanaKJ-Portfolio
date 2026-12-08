@@ -21,12 +21,12 @@ function About() {
             <div className="text-center">
               <h3 className="text-xl font-semibold">Nandana K J</h3>
               <p className="mt-1 text-sm text-mute">Software Engineer</p>
-              <p className="text-sm font-medium text-lav">ProbeStone Technologies</p>
+              <p className="text-sm font-medium text-lav">ProbeStone Technologies Pvt. Ltd.</p>
             </div>
             <ul className="mx-auto mt-6 w-fit max-w-full space-y-3 text-sm">
               <li className="flex items-center gap-3"><MapPin size={16} className="shrink-0 text-lav" /> {CONFIG.location}</li>
               <li className="flex items-center gap-3"><Briefcase size={16} className="shrink-0 text-lav" /> 3+ years of experience</li>
-              <li className="flex items-center gap-3"><BrainCircuit size={16} className="shrink-0 text-lav" /> Backend · Full-stack · AI/ML Development</li>
+              <li className="flex items-center gap-3"><BrainCircuit size={16} className="shrink-0 text-lav" /> Backend · Frontend · AI/ML Development</li>
             </ul>
           </div>
         </Reveal>

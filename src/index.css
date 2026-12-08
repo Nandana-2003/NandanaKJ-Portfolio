@@ -10,8 +10,8 @@ body{@apply bg-ink text-fg font-sans antialiased;text-shadow:0 0 14px rgb(var(--
 :focus-visible{outline:2px solid #8B5CF6;outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-@media (min-width:768px){main :is(p,li):not(.text-center):not(.text-center *){text-align:justify}}
-.just{text-align:left;hyphens:manual;overflow-wrap:break-word}
+main :is(p,li):not(.text-center):not(.text-center *){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 h1,h2,h3{font-family:Syne,'DM Sans',sans-serif;letter-spacing:-.02em}
 @layer components{
   .glass{background:linear-gradient(rgb(var(--bg)/.6),rgb(var(--bg)/.6)),rgb(var(--card)/.07);border:1px solid rgb(var(--card)/.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 40px -12px rgb(0 0 0/.45)}
@@ -34,12 +34,8 @@ h1,h2,h3{font-family:Syne,'DM Sans',sans-serif;letter-spacing:-.02em}
 @keyframes shift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @keyframes shimmer{0%{opacity:.4}50%{opacity:.8}100%{opacity:.4}}
 
-@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
-.pj{position:relative;border-radius:22px;padding:2px;background:conic-gradient(from var(--ang),#8B5CF6,#F59E0B,transparent 40%,#8B5CF6);animation:pjsp 6s linear infinite}
+.pj{position:relative;border-radius:22px;padding:2px;background:linear-gradient(135deg,rgb(139 92 246/.7),rgb(245 158 11/.5))}
 .pj-in{position:relative;overflow:hidden;height:100%;border-radius:20px;background:rgb(var(--bg2));transition:transform .15s;transform-style:preserve-3d}
 .pj-in:before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgb(139 92 246/.38),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
 .pj:hover .pj-in:before{opacity:1}
-.pj-in:after{content:"";position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#F59E0B,transparent);animation:pjsc 3.5s ease-in-out infinite;pointer-events:none}
 .pj-in>*{position:relative}
-@keyframes pjsp{to{--ang:360deg}}@keyframes pjsc{0%{top:-2px}100%{top:100%}}
-@media (prefers-reduced-motion:reduce){.pj,.pj-in:after{animation:none}}
