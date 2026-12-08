@@ -40,7 +40,7 @@ export default function Knot3D() {
     const ro = new ResizeObserver(resize); ro.observe(el); resize()
     let mx = 0, my = 0, p = 0, t = 0, raf = 0
     const onMove = (e: PointerEvent) => { mx = (e.clientX / innerWidth - 0.5) * 2; my = (e.clientY / innerHeight - 0.5) * 2 }
-    const base = small ? 0.8 : 0.9, floor = small ? 0.3 : 0.42
+    const base = small ? 0.4 : 0.9, floor = small ? 0.25 : 0.42
     const onScroll = () => {
       p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)
       const f = Math.min(1, scrollY / (innerHeight * 0.7)) // soften (not erase) the 3D shape after the hero

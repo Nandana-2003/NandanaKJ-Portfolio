@@ -3,7 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build", "preview": "vite preview" },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
   "dependencies": {
     "framer-motion": "11.11.17",
     "lucide-react": "0.460.0",
@@ -22,5 +26,8 @@
     "tailwindcss": "3.4.17",
     "typescript": "5.6.3",
     "vite": "5.4.11"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
   }
 }

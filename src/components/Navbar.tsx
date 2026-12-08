@@ -19,9 +19,9 @@ export default function Navbar() {
   ))
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="glass nav-glass mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-full px-4 py-2 sm:mx-6 lg:mx-auto lg:px-6">
-        <Link to="/" aria-label="Home" className="flex items-center gap-2 font-bold"><span className="grad-text text-lg">NK</span><span className="hidden text-sm text-fg/70 sm:inline">Nandana K J</span></Link>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6">
+      <div className="glass nav-glass mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-full px-4 py-2 lg:px-6">
+        <Link to="/" onClick={() => setOpen(false)} aria-label="Home" className="flex items-center gap-2 font-bold"><span className="grad-text text-lg">NK</span><span className="hidden text-sm text-fg/70 sm:inline">Nandana K J</span></Link>
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">{links}</nav>
         <div className="flex items-center gap-2">
           <button onClick={() => go('contact')} className="btn-primary !min-h-0 !px-5 !py-2.5 hidden sm:inline-flex">Hire me</button>
@@ -31,7 +31,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.nav aria-label="Mobile" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-            className="glass mx-4 mt-2 grid grid-cols-2 gap-2 rounded-3xl bg-ink/90 p-4 lg:hidden">
+            className="glass mt-2 grid grid-cols-2 gap-2 rounded-3xl bg-ink/90 p-4 lg:hidden">
             {NAV.map(([id, label]) => <button key={id} onClick={() => go(id)} className="btn-ghost !justify-start">{label}</button>)}
           </motion.nav>
         )}

@@ -5,11 +5,11 @@ import { ArrowUp } from 'lucide-react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import { scrollMemo } from './ui'
-const Knot3D = lazy(() => import('./components/Knot3D'))
 import Loader from './components/Loader'
 import Footer from './components/Footer'
 import NotFound from './pages/NotFound'
 
+const Knot3D = lazy(() => import('./components/Knot3D'))
 const Below = lazy(() => import('./pages/Below'))
 const ProjectPage = lazy(() => import('./pages/ProjectPage'))
 
@@ -58,23 +58,23 @@ export default function App() {
   return (
     <>
       <AnimatePresence>{!ready && <Loader key="loader" />}</AnimatePresence>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-violet focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+      <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }} className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-violet focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
       <div className="aurora fixed inset-0 -z-20" aria-hidden />
       <div className="grid-bg fixed inset-0 -z-20" aria-hidden />
       <div className="scroll-tint pointer-events-none fixed inset-0 -z-20" aria-hidden />
       <motion.div className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-violet to-neon" style={{ scaleX: bar }} aria-hidden />
       <Suspense fallback={null}><Knot3D /></Suspense>
       <Navbar />
-      <main id="main">
+      <main id="main" tabIndex={-1} className="outline-none">
         <motion.div key={pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-            <Suspense fallback={<Skeleton />}>
-              <Routes>
-                <Route path="/" element={<><Hero /><Suspense fallback={<Skeleton />}><Below /></Suspense></>} />
-                <Route path="/projects/:slug" element={<ProjectPage />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </motion.div>
+          <Suspense fallback={<Skeleton />}>
+            <Routes>
+              <Route path="/" element={<><Hero /><Suspense fallback={<Skeleton />}><Below /></Suspense></>} />
+              <Route path="/projects/:slug" element={<ProjectPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </motion.div>
       </main>
       <Footer />
       <BackToTop />

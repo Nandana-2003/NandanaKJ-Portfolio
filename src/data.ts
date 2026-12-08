@@ -1,4 +1,4 @@
-// ─── Single source of truth. Edit placeholders marked [..] with real info. ───
+// ─── Single source of truth. Edit your content here. ───
 export const CONFIG = {
   name: 'Nandana K J',
   email: 'nandanajayan2003@gmail.com',
@@ -25,7 +25,6 @@ export const EXPERIENCE = {
     'Created custom CNN image-classification models with TensorFlow, Keras and OpenCV (up to 92% accuracy) and deployed them as Docker-containerised REST APIs in production web apps.',
     'Reviewed production code and wrote unit tests; root-cause debugging and documentation cut post-release defects by 40% and bug resolution time by 30%.',
   ],
-
   tech: ['Python', 'Django', 'PHP', 'MySQL', 'REST APIs', 'TensorFlow', 'OpenCV', 'Docker', 'React', 'Tailwind CSS', 'JavaScript'],
 }
 
@@ -53,69 +52,46 @@ export const EDUCATION = [
 
 export type Project = {
   slug: string; title: string; short: string; category: 'Web' | 'AI/ML'
-  hl: string; note: string; role: string; stat?: { to: number; suffix: string } // card highlight word, one-line note, my role, optional animated stat
-  tags: string[]; problem: string; solution: string; architecture: string[]
-  responsibilities: string[]; features: string[]; results: string[]; screenshots: string[]
+  hl: string // highlighted word in the card title
+  tags: string[]; problem: string; solution: string
 }
 
 export const PROJECTS: Project[] = [
   {
-    slug: 'harbour-fish-trading', hl: 'Harbour', note: 'Automated GST and party ledgers', role: 'Database, backend, UI and reports', title: 'Harbour Fish Trading Management System', category: 'Web',
-    short: 'Django + MySQL system for fish purchases, GST sales, party ledgers, expenses and reports.',
+    slug: 'harbour-fish-trading', hl: 'Harbour', title: 'Harbour Fish Trading Management System', category: 'Web',
+    short: 'Django-based business management application with MySQL, featuring transaction processing, automated GST calculations, account ledgers, expense management, and reporting modules.',
     tags: ['Python', 'Django', 'MySQL', 'React', 'Tailwind CSS', 'JavaScript'],
-    problem: 'A fish trading business needed one dependable place for purchases, sales with GST, buyer/supplier balances and daily expenses instead of scattered manual records.',
-    solution: 'A responsive Django web application with a MySQL database covering purchases, GST-aware sales, parties and ledgers, multi-category expenses and printable/PDF reports.',
-    architecture: ['Responsive browser UI (Django templates, React, Tailwind CSS, JavaScript)', 'Django views & business logic (GST, totals, ledgers)', 'MySQL relational database', 'Server-side PDF report generation', 'Role-based access (admin full access, others view-only)'],
-    responsibilities: ['Database schema and Django backend', 'Frontend UI and mobile-responsive layouts', 'GST calculation and totals display', 'Reports, filters and print/PDF output', 'Role-based permissions'],
-    features: ['Automated GST computation and party-wise ledgers', 'Role-based access control and brute-force login protection', 'Audit trail of financial transactions', 'Real-time stock and outstanding-balance tracking', 'Purchases and sales with GST', 'Party (buyer/supplier) ledger with payments', 'Combined multi-category expense entry', 'Report centre with date-range print and PDF export', 'Admin-controlled user permissions'],
-    results: ['One system for purchases, sales, party balances and expenses', 'Reports ready to print or export as PDF', 'Secure, auditable financial records with mobile-friendly daily operations'],
-    screenshots: ['https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=70', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=70'],
+    problem: 'The business required a centralized platform to replace manual record-keeping and streamline purchase and sales transactions, GST calculations, party account reconciliation, and operational expense tracking.',
+    solution: 'Engineered a modular Django application with a normalized MySQL database, implementing purchase and sales workflows, automated GST computation, party-wise ledger management, categorized expense tracking, and dynamic reporting with printable PDF exports.',
   },
   {
-    slug: 'bird-species-detection', hl: 'Bird Species', note: 'Model accuracy', stat: { to: 92, suffix: '%+' }, role: 'I built and trained the CNN model myself, plus the API', title: 'AI-Powered Bird Species Detection', category: 'AI/ML',
-    short: 'Computer-vision web platform that identifies bird species from images with top-5 predictions.',
-    tags: ['Python', 'Django', 'TensorFlow', 'Keras', 'OpenCV', 'React', 'Tailwind CSS'],
-    problem: 'Identifying bird species by hand is slow and needs expert knowledge. The goal was an accessible tool anyone could use from a browser or phone.',
-    solution: 'A Django web platform backed by a custom-built deep-learning model. Users upload a photo or capture one with the camera and get ranked species predictions with reference images.',
-    architecture: ['Browser UI with upload & camera capture (React, Tailwind CSS)', 'Django backend and image-handling endpoints', 'OpenCV preprocessing pipeline', 'TensorFlow/Keras CNN inference', 'Results with top-5 predictions and reference gallery'],
-    responsibilities: ['Built and trained the deep-learning model', 'Image preprocessing with OpenCV', 'Django integration and API endpoints', 'Frontend results experience', 'Developed for St. Mary\'s College at ProbeStone'],
-    features: ['Image upload and live camera capture', 'Top-5 species predictions', 'Reference image gallery and audio', 'Self-contained, modern responsive UI'],
-    results: ['92%+ model evaluation accuracy', 'Dockerized REST API returning top-5 species with probability scores','Delivered as a working web platform for St. Mary\'s College'],
-    screenshots: ['https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1200&q=70', 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=70'],
+    slug: 'bird-species-detection', hl: 'Bird Species', title: 'AI-Powered Bird Species Detection', category: 'AI/ML',
+    short: 'AI-powered computer vision platform for bird species identification, featuring top-5 predictions, species information retrieval, and API-based integration with request limits.',
+    tags: ['CNN', 'Python', 'TensorFlow', 'Keras', 'Django', 'OpenCV', 'React', 'Tailwind CSS'],
+    problem: 'Manual bird species identification requires considerable expertise and time. The objective was to develop an accessible platform that enables users to identify birds and explore species-specific information through image uploads or camera capture.',
+    solution: 'Developed a Django web application integrated with a custom-trained CNN model for image classification, supporting image uploads and live camera capture. Implemented top-5 ranked predictions, database-driven species information retrieval, reference images, and API endpoints with request limits to control usage and manage service access.',
   },
   {
-    slug: 'digital-card-management', hl: 'Digital Card', note: 'Tiered user access', role: 'Module design and REST APIs',
+    slug: 'digital-card-management', hl: 'Digital Card',
     title: 'Digital Card Management System', category: 'Web',
-    short: 'PHP + MySQL module for creating and managing digital cards, with tiered user access.',
+    short: 'PHP and MySQL-based digital business card platform featuring product showcases, image galleries, YouTube video integration, and tier-based access control.',
     tags: ['PHP', 'MySQL', 'REST APIs', 'JavaScript', 'Docker'],
-    problem: 'Users on different tiers needed one dependable place to create and manage digital cards.',
-    solution: 'A PHP and MySQL module with tiered user access and digital card management, backed by REST APIs and containerised with Docker.',
-    architecture: ['Web UI (JavaScript)', 'REST API endpoints', 'PHP application layer', 'MySQL database', 'Docker container'],
-    responsibilities: ['Module design', 'REST API development', 'Database query tuning', 'Docker containerisation'],
-    features: ['Tiered user access', 'Digital card management'],
-    results: ['Tiered access backed by REST APIs', 'Containerised with Docker for consistent deployment'],
-    screenshots: [],
+    problem: 'Traditional paper business cards offer limited space for presenting products, services, and business information. The platform aimed to provide an interactive digital alternative with richer content and customizable features.',
+    solution: 'Developed a PHP-based digital card management module with MySQL integration, enabling users to create and manage interactive business profiles with product cards, image galleries, embedded YouTube videos, and tier-based feature access. Implemented REST API endpoints and Docker-based containerization for deployment.',
   },
   {
-    slug: 'theatre-food-ordering', hl: 'Food Ordering', note: 'Seat-based delivery', role: 'Ordering flow and database',
+    slug: 'theatre-food-ordering', hl: 'Food Ordering',
     title: 'Theatre Food Ordering System', category: 'Web',
-    short: 'In-theatre food ordering with menu management, order processing and seat-based delivery.',
+    short: 'PHP and MySQL-based theatre food ordering platform featuring digital menu management, order processing, and seat-specific delivery coordination.',
     tags: ['PHP', 'MySQL', 'React', 'Tailwind CSS', 'REST APIs'],
-    problem: 'Theatre guests needed a way to order food without leaving their seats, and staff needed one place to manage menus and orders.',
-    solution: 'A PHP and MySQL ordering system with menu management, order processing and seat-based delivery, backed by REST APIs.',
-    architecture: ['React and Tailwind CSS frontend', 'REST API endpoints', 'PHP application layer', 'MySQL database'],
-    responsibilities: ['Ordering flow design', 'REST API development', 'Database design and query tuning'],
-    features: ['Menu management', 'Order processing', 'Seat-based delivery'],
-    results: ['Orders processed and delivered to the guest’s seat'],
-    screenshots: [],
+    problem: 'Theatre guests needed a convenient way to browse menus and place food orders without leaving their seats, while staff required a centralized system to manage menu items, incoming orders, and delivery assignments.',
+    solution: 'Developed a PHP-based ordering application with MySQL integration, implementing dynamic menu management, order placement and processing workflows, seat-based order tracking, and RESTful API endpoints to support communication between application components.',
   },
   {
-    slug: 'travel-management', hl: 'Travel', note: 'Separate admin and member roles', role: 'Django backend and MySQL schema', title: 'Travel Management Web Application', category: 'Web',
-    short: 'Platform to browse, register for and manage travel programs with admin controls.',
+    slug: 'travel-management', hl: 'Travel', title: 'Travel Management Web Application', category: 'Web',
+    short: 'Django and MySQL-based travel management platform featuring program listings, user registrations, booking workflows, and administrative controls.',
     tags: ['Python', 'Django', 'MySQL', 'React', 'Tailwind CSS', 'JavaScript'],
-    problem: 'Travel programs needed one place for listings, registrations and booking management instead of manual coordination.',
-    solution: 'A Django and MySQL platform where users browse, register for and manage travel programs, with admin tools to manage packages, schedules and participants.',
-    architecture: ['Web UI (React, Tailwind CSS, HTML5, CSS3, JavaScript)','Django application layer','REST APIs','MySQL database'],
-    responsibilities: ['Django backend and MySQL schema','Secure login with admin and member roles','Query optimisation for schedules and bookings','Responsive frontend'], features: ['Dynamic trip listings','Booking management','Admin controls for packages','Separate admin and member permissions'], results: ['Optimised queries for schedules, participant lists and bookings','Secure role-based access'], screenshots: ['https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=70', 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=70'],
+    problem: 'Travel operations required a centralized platform to manage travel program listings, participant registrations, schedules, and bookings, reducing reliance on manual coordination and record-keeping.',
+    solution: 'Developed a Django web application with MySQL database integration, implementing dynamic travel program listings, user registration and booking management, package administration, schedule management, and participant tracking through an administrative interface.',
   },
 ]

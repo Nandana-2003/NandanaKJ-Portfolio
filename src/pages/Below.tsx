@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BrainCircuit, Briefcase, Code2, Container, Database, Globe, ClipboardCheck, GraduationCap, MapPin, Send, Server, ArrowUpRight, CheckCircle2, Github, Linkedin, Mail } from 'lucide-react'
+import { BrainCircuit, Briefcase, Code2, Container, Database, Globe, ClipboardCheck, GraduationCap, MapPin, Send, Server, CheckCircle2, Github, Linkedin, Mail } from 'lucide-react'
 import { CONFIG, EDUCATION, EXPERIENCE, PROJECTS, SKILLS, STATS, Project } from '../data'
-import { Counter, Reveal, Section, SectionTitle, Shot, scrollMemo } from '../ui'
+import { Counter, Reveal, Section, SectionTitle, scrollMemo } from '../ui'
 
 const ICONS = { code: Code2, server: Server, db: Database, brain: BrainCircuit, tools: Container, web: Globe, check: ClipboardCheck }
 
@@ -31,9 +31,9 @@ function About() {
           </div>
         </Reveal>
         <Reveal delay={0.1} className="space-y-5 text-[1.0625rem] leading-8 text-mute just lg:col-span-3">
-          <p>Software Engineer at ProbeStone Technologies, Thrissur, Kerala, with 3+ years of experience building production web applications and scalable backend systems using Python, Django, PHP, MySQL, React and Tailwind CSS.</p>
-          <p>Covers the full development lifecycle: database design, REST API development and responsive front-end interfaces. Designs, trains and evaluates computer vision models with TensorFlow, Keras and OpenCV, and deploys them as containerised services integrated into live web applications.</p>
-          <p>Focused on reliable, secure and maintainable software, turning complex business workflows into clear, intelligent systems.</p>
+          <p>I am a Software Engineer at ProbeStone Technologies, Thrissur, Kerala, with over three years of experience developing and maintaining production web applications. My technical expertise includes Python, Django, PHP, MySQL, React, and Tailwind CSS.</p>
+          <p>My work spans backend development, database design, REST API development, and responsive user interface implementation. I also have hands-on experience developing, training, and evaluating computer vision models using TensorFlow, Keras, and OpenCV, and integrating AI capabilities into web applications through containerised services.</p>
+          <p>I focus on developing secure, reliable, and maintainable software solutions, with an emphasis on performance, clean architecture, and practical problem-solving. I enjoy transforming complex business requirements into efficient applications that deliver real-world value.</p>
         </Reveal>
       </div>
     </Section>
@@ -66,7 +66,7 @@ function Experience() {
 function Skills() {
   return (
     <Section id="skills">
-      <SectionTitle kicker="Skills" title="Technical skills" sub="The technologies I use to design, develop and deploy web applications and AI models." />
+      <SectionTitle kicker="Skills" title="Technical skills" sub="Technologies and tools I work with to build web applications, develop backend solutions, and create AI-powered systems." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SKILLS.map((s, i) => {
           const Icon = ICONS[s.icon as keyof typeof ICONS]
@@ -85,7 +85,7 @@ function Skills() {
   )
 }
 
-function Card({ p, i }: { p: Project; i: number }) {
+function Card({ p }: { p: Project }) {
   const ref = useRef<HTMLDivElement>(null)
   const move = (e: React.PointerEvent) => {
     const n = ref.current
@@ -99,13 +99,11 @@ function Card({ p, i }: { p: Project; i: number }) {
   return (
     <Link to={`/projects/${p.slug}`} onClick={() => { scrollMemo.y = scrollY }} onPointerMove={move} onPointerLeave={leave} className="pj group block h-full">
       <div ref={ref} className="pj-in flex h-full flex-col p-6">
-        <div className="flex items-center justify-between"><span className="chip">{p.category}</span><span className="font-display text-sm text-mute">{String(i + 1).padStart(2, '0')}</span></div>
+        <div><span className="chip">{p.category}</span></div>
         <h3 className="mt-5 text-2xl font-bold leading-tight">{parts[0]}<span className="grad-text">{p.hl}</span>{parts.slice(1).join(p.hl)}</h3>
-        <p className="mt-2 text-sm text-mute">{p.stat && <b className="text-fg"><Counter to={p.stat.to} suffix={p.stat.suffix} /> · </b>}{p.note}</p>
-        <p className="just mt-3 leading-relaxed text-mute">{p.short}</p>
-        <p className="mt-3 text-sm"><b>My role:</b> <span className="text-mute">{p.role}</span></p>
-        <div className="mt-4 flex flex-wrap gap-1.5">{p.tags.slice(0, 4).map((t) => <span key={t} className="chip">{t}</span>)}</div>
-        <span className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-lav">View case study <ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+        <p className="just mt-3 flex-1 leading-relaxed text-mute">{p.short}</p>
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-4">{p.tags.slice(0, 4).map((t) => <span key={t} className="chip">{t}</span>)}</div>
+        <span className="inline-flex items-center gap-1 pt-5 text-sm font-semibold text-lav">View case study</span>
       </div>
     </Link>
   )
@@ -114,18 +112,16 @@ function Card({ p, i }: { p: Project; i: number }) {
 function Projects() {
   const [cat, setCat] = useState<'All' | 'Web' | 'AI/ML'>('All')
   const list = PROJECTS.filter((p) => cat === 'All' || p.category === cat)
-  const tags = Array.from(new Set(list.flatMap((p) => p.tags)))
   return (
     <Section id="projects">
-      <SectionTitle kicker="Projects" title="Selected projects" sub="A selection of my work. Select any project to read the full case study." />
-      <div role="tablist" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
+      <SectionTitle kicker="Projects" title="Selected projects" sub="Explore a selection of my projects, showcasing my technical expertise, development experience, and practical problem-solving." />
+      <div role="group" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
         {(['All', 'Web', 'AI/ML'] as const).map((c) => (
-          <button key={c} role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
+          <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)}
             className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${cat === c ? 'bg-gradient-to-r from-violet to-neon text-white shadow-lg' : 'glass text-fg/80'}`}>{c}</button>
         ))}
       </div>
-      <div className="pj-mq mb-6" aria-hidden><div>{[...tags, ...tags].map((t, k) => <span key={k}>✦ {t}</span>)}</div></div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [perspective:1000px] md:gap-6">{list.map((p, i) => <Reveal key={p.slug} className="h-full"><Card p={p} i={i} /></Reveal>)}</div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 [perspective:1000px] md:gap-6">{list.map((p) => <Reveal key={p.slug} className="h-full"><Card p={p} /></Reveal>)}</div>
     </Section>
   )
 }
@@ -191,7 +187,7 @@ function Contact() {
 
   return (
     <Section id="contact">
-      <SectionTitle kicker="Contact" title="Let’s work together" sub="I am looking for new software engineering opportunities. If you are hiring or have a role in mind, email me and I will reply as soon as possible." />
+      <SectionTitle kicker="Contact" title="Let’s work together" sub="I am open to software engineering opportunities and professional collaborations. Feel free to reach out by email to discuss potential opportunities." />
       <div className="grid gap-8 lg:grid-cols-5">
         <Reveal className="lg:col-span-2">
           <div className="flex flex-nowrap items-center gap-4">

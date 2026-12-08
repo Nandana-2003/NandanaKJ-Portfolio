@@ -1,6 +1,5 @@
 import { ReactNode, useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView } from 'framer-motion'
-import { PROJECTS } from './data'
 
 export const scrollMemo = { y: 0 } // home scroll position, restored when coming back from a project
 
@@ -49,27 +48,3 @@ export function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
   }, [inView, to])
   return <span ref={ref}>{v}{suffix}</span>
 }
-
-/** Screenshot slot: shows /public/screenshots/<file> when provided, otherwise a tidy placeholder. */
-export function Shot({ src, label, idx = 0 }: { src?: string; label: string; idx?: number }) {
-  const [bad, setBad] = useState(false)
-  return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-card/10 bg-deep">
-      {src && !bad ? (
-        <img src={src} alt={label} onError={() => setBad(true)} loading="lazy" decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
-      ) : (
-        <div className="h-full w-full transition-transform duration-700 group-hover:scale-110"
-          style={{ background: `linear-gradient(${135 + idx * 40}deg,rgb(139 92 246/.35),rgb(59 130 246/.25) 60%,rgb(var(--bg2)))` }}>
-          <div className="absolute inset-x-4 top-3 flex gap-1.5">{[0, 1, 2].map((i) => <span key={i} className="h-2 w-2 rounded-full bg-fg/30" />)}</div>
-          <div className="absolute inset-x-4 top-10 space-y-2">
-            {[70, 45, 85, 55].map((w, i) => <div key={i} className="h-2 rounded bg-fg/15" style={{ width: `${w}%` }} />)}
-          </div>
-          <span className="absolute bottom-3 left-4 right-4 truncate text-[11px] text-fg/60">Screenshot placeholder · {label}</span>
-        </div>
-      )}
-    </div>
-  )
-}
-
-export const projectIndex = (slug: string) => PROJECTS.findIndex((p) => p.slug === slug)
