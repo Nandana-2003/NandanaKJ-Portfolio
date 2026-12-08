@@ -46,7 +46,7 @@ export const SKILLS = [
 ]
 
 export const EDUCATION = [
-  { degree: 'MCA — Master of Computer Applications', school: 'Indira Gandhi National Open University (IGNOU)', note: '2024 – Dec 2026 (Expected) · New Delhi, India' },
+  { degree: 'MCA — Master of Computer Applications', school: 'Indira Gandhi National Open University (IGNOU)', note: '2024 – Dec 2026 · New Delhi, India' },
   { degree: "BVoc — Software Development", school: "St. Mary's College", note: '2020 – 2023 · Thrissur, Kerala' },
 ]
 
