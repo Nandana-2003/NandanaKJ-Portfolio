@@ -1,14 +1,18 @@
+# Git backup folders
+.git-backup/
+.git-sha1-backup/
 
-node_modules/
-dist/
+# Vercel
+.vercel/
+
+# Environment variables - keep secrets private
 .env
 .env.*
-!.env.example
+
+# Dependencies and build files
+node_modules/
+dist/
+
+# Other files
 .DS_Store
 *.log
-
-.git-backup/
-.vercel
-.env*
-
-.git-sha1-backup/
