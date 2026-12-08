@@ -10,8 +10,8 @@ body{@apply bg-ink text-fg font-sans antialiased;text-shadow:0 0 14px rgb(var(--
 :focus-visible{outline:2px solid #8B5CF6;outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-main :is(p,li):not(.text-center):not(.text-center *){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+main :is(p,li):not(.text-center):not(.text-center *){text-align:justify;hyphens:none;-webkit-hyphens:none}
+.just{text-align:justify;hyphens:none;-webkit-hyphens:none;overflow-wrap:break-word}
 h1,h2,h3{font-family:Syne,'DM Sans',sans-serif;letter-spacing:-.02em}
 @layer components{
   .glass{background:linear-gradient(rgb(var(--bg)/.6),rgb(var(--bg)/.6)),rgb(var(--card)/.07);border:1px solid rgb(var(--card)/.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 40px -12px rgb(0 0 0/.45)}
